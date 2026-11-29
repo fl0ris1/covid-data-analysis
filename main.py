@@ -54,3 +54,32 @@ print(f"Country with the highest recovery rate is {highest_recovery_country} wit
 data=pd.read_csv("covid_data.csv")
 countries_a = data[data["Country_Region"].str.startswith("A",na=False)]
 print(f"THe records for countries which fist letter startsd with a\n{countries_a}") 
+
+data=pd.read_csv("covid_data.csv")
+countries_a = data[data["Country_Region"].str.startswith("A",na=False)]
+print(f"THe records for countries which fist letter startsd with a\n{countries_a}") 
+
+#Create a new column called Remaining_Cases by subtracting recovered cases and deaths from confirmed cases.
+data["remaining_cases"] = (data["Confirmed"] - (data["Deaths"] + data["Recovered"]))
+print(f"\nThe remaining cases are:")
+
+print(data.head())
+
+"""Display countries where recovered cases are greater than 50,000 but active cases are less than 10,000."""
+country50k10 = data[(data["Recovered"] > 50000) & (data["Active"] < 10000)]
+print(f"\nThe countries where recovered cases are >50000 but active cases are <10000 are:")
+print(f"{country50k10}")
+
+"Display all the records for NL."
+nlrecords = data[data["Country_Region"] == "Netherlands"]
+print(f"\nThe records of the Netherlands: {nlrecords}")
+
+"""Group the dataset by Province_State and calculate the total confirmed cases for each province/state."""
+province_states=(data.groupby("Province_State")["Confirmed"].sum())
+print(f"\nThe total total confirmed cases of each province: {province_states}")
+
+"""Find all countries where active cases account for more than 20% of confirmed cases."""
+#activecases = data[((data["Active"].sum() / data["Confirmed"].sum())*100) > 20]
+activeCasesPercentage = (data["Active"] / data["Confirmed"]) *100
+higher20 = data[activeCasesPercentage>20]
+print(f"The countries where active cases account for more than 20 percent of confirmed cases: {higher20}")
